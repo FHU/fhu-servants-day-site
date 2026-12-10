@@ -1,0 +1,74 @@
+[
+    {
+        "accountId": 0,
+        "name": "Example Student",
+        "status": "Student",
+        "phone": "731-800-5555",
+        "email": "example@email.com",
+        "image": ""
+    },
+    {
+        "accountId": 1,
+        "name": "Mark Blackwelder",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "mblackwelder@fhu.edu",
+        "image": "images/mark-blackwelder-updated.jpg"
+    },
+    {
+        "accountId": 2,
+        "name": "Lee Hibbett",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "lhibbett@fhu.edu",
+        "image": "images/lee-hibbett-updated-headshot.jpg"
+    },
+    {
+        "accountId": 3,
+        "name": "Ryan Fraser",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "rfraser@fhu.edu",
+        "image": "images/ryan-fraser-updated-headshot.jpg"
+    },
+    {
+        "accountId": 4,
+        "name": "Kenan Casey",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "kcasey@fhu.edu",
+        "image": "images/kenan-casey-updated.jpg"
+    },
+    {
+        "accountId": 5,
+        "name": "Benny Baker",
+        "status": "External",
+        "phone": "731-800-5555",
+        "email": "example@email.com",
+        "image": "images/mpc-logo@2x.png"
+    },
+    {
+        "accountId": 6,
+        "name": "Matt Barker",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "mbarker@fhu.edu",
+        "image": "images/matt-barker-updated.jpg"
+    },
+    {
+        "accountId": 7,
+        "name": "Tucker Price",
+        "status": "Staff",
+        "phone": "731-800-5555",
+        "email": "tsprice@fhu.edu",
+        "image": "images/price_tucker.jpg"
+    },
+    {
+        "accountId": 8,
+        "name": "Matt Sokoloski",
+        "status": "Faculty",
+        "phone": "731-800-5555",
+        "email": "msokoloski@fhu.edu",
+        "image": "images/matt-sokoloski.jpg"
+    }
+]
