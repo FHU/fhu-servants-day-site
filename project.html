@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FHU Servants</title>
+    <title id="title">FHU Servants | View Project</title>
+
+    <!-- page icon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
     <!-- link styles -->
     <link rel="stylesheet" href="styles.css">
 
@@ -44,7 +48,7 @@
         </symbol>
     </svg>
 
-    <div class="page">
+    <div class="project-page">
 
         <!-- HEADER -->
 
@@ -67,7 +71,7 @@
                     <li><a href="projects-list.html">Find a Project</a></li>
                     <li><a href="">Past Highlights</a></li>
                     <li><a href="">Servants Day</a></li>
-                    <li><a href="">Register a Project</a></li>
+                    <li><a href="register-project.html">Register a Project</a></li>
                     <li><a href="">My Projects</a></li>
                     <li>
                         <a class="user-profile">
@@ -91,19 +95,18 @@
             <template id="project-page-template">
                 <article class="project-page">
 
-                    <!-- PROJECT BANNER -->
-                    <div class="project-page-image">
-                        <img class="project-image" alt="" loading="lazy" src="">
-                    </div>
-
-                    <!-- PROJECT HEADING -->
+                    <!-- PROJECT HEADER -->
                     <div class="project-page-header">
                         <div class="project-heading-content">
-                            <!-- <p class="project-category"></p> -->
                             <h2 class="project-name"></h2>
                         </div>
 
                         <div class="project-page-actions">
+                            <div class="participant-tracker button">
+                                <span class="project-participants"></span>
+                                <span class="tracker-divider">/</span>
+                                <span class="project-desired-participants"></span>
+                            </div>
                             <button class="button neutral icon-control interested-button">
                                 <svg aria-hidden="true">
                                     <use href="#icon-star"/>
@@ -116,94 +119,98 @@
                         </div>
                     </div>
 
-                    <!-- PROJECT BODY -->
+                    <!-- PROJECT OVERVIEW -->
+                    <div class="project-overview">
 
-                        <!-- INFO -->
-                        <div class="project-info-row">
+                        <!-- PROJECT IMAGE -->
+                        <div class="project-page-image">
+                            <img class="project-image" alt="" loading="lazy" src="">
+                        </div>
 
-                            <div class="project-info-item organizer-info-item">
-                                <span>Organizer</span>
+                        <!-- PROJECT INFO -->
+                        <div class="project-info">
 
-                                <div class="organizer-profile">
-                                    <img class="organizer-picture" src="" alt="">
+                            <div class="project-details">
 
-                                    <div class="organizer-text">
-                                        <span class="organizer-name"></span>
-                                        <span class="organizer-status"></span>
+                                <div class="project-info-item organizer-info-item">
+                                    <span>Organizer</span>
+
+                                    <div class="organizer-profile">
+                                        <img class="organizer-picture" src="" alt="">
+
+                                        <div class="organizer-text">
+                                            <span class="organizer-name"></span>
+                                            <span class="organizer-status"></span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div class="project-info-item organizer-info-item">
-                                <span>Contact</span>
-                                <p class="organizer-phone"></p>
-                                <p class="organizer-email"></p>
-                            </div>
+                                <div class="project-info-item organizer-info-item">
+                                    <span>Contact</span>
+                                    <p class="organizer-phone"></p>
+                                    <p class="organizer-email"></p>
+                                </div>
 
-                            <div class="project-info-item">
-                                <span>When</span>
-                                <p><span class="project-date"></span></p>
-                                <p><span class="project-time"></span></p>
-                            </div>
+                                <div class="project-info-item">
+                                    <span>When</span>
+                                    <p><span class="project-date"></span></p>
+                                    <p><span class="project-time"></span></p>
+                                </div>
 
-                            <div class="project-info-item">
-                                <span>Where</span>
-                                <p class="project-location"></p>
-                                <p class="project-address"></p>
+                                <div class="project-info-item">
+                                    <span>Where</span>
+                                    <p class="project-location"></p>
+                                    <p class="project-address"></p>
+                                </div>                                
                             </div>
                         </div>
+                    </div>
                         
-                        <!-- PROJECT PAGE LAYOUT -->
-                        <div class="project-page-layout">
+                    <!-- PROJECT PAGE LAYOUT -->
+                    <div class="project-page-layout">
 
-                            <!-- MAIN CONTENT -->
-                            <div class="project-page-main">
+                        <!-- MAIN CONTENT -->
+                        <div class="project-page-main">
 
-                                <section class="about-section">
-                                    <h3>About This Project</h3>
-                                    <p class="project-description"></p>
+                            <section class="about-section">
+                                <h3>About This Project</h3>
+                                <p class="project-description"></p>
 
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-                                        Nulla nisi ipsa vel sequi doloremque, aliquid consectetur
-                                        mollitia eos reprehenderit illum quas sed numquam optio.
-                                    </p>
-                                </section>
+                                <p>
+                                    Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+                                    Nulla nisi ipsa vel sequi doloremque, aliquid consectetur
+                                    mollitia eos reprehenderit illum quas sed numquam optio.
+                                </p>
+                            </section>
 
+                        </div>
+
+                        <!-- SIDEBAR -->
+                        <aside class="project-page-sidebar">
+
+                            <h3>Project Details</h3>
+
+                            <div class="project-info-item">
+                                <span>Majors</span>
+                                <p class="project-majors"></p>
                             </div>
 
-                            <!-- SIDEBAR -->
-                            <aside class="project-page-sidebar">
+                            <div class="project-info-item">
+                                <span>Skills</span>
+                                <p class="project-skills"></p>
+                            </div>
 
-                                <h3>Project Details</h3>
+                            <div class="project-info-item">
+                                <span>For</span>
+                                <p><span class="project-group"></span> (<span class="project-group-type"></span>)</p>
+                            </div>
 
-                                <div class="participant-tracker button">
-                                    <span class="project-participants"></span>
-                                    <span class="tracker-divider">/</span>
-                                    <span class="project-desired-participants"></span>
-                                </div>
-
-                                <div class="project-info-item">
-                                    <span>Majors</span>
-                                    <p class="project-majors"></p>
-                                </div>
-
-                                <div class="project-info-item">
-                                    <span>Skills</span>
-                                    <p class="project-skills"></p>
-                                </div>
-
-                                <div class="project-info-item">
-                                    <span>For</span>
-                                    <p><span class="project-group"></span> (<span class="project-group-type"></span>)</p>
-                                </div>
-
-                                <div class="project-info-item">
-                                    <span>Other Information</span>
-                                    <p class="project-other"></p>
-                                </div>
-                            </aside>
-                        </div>
+                            <div class="project-info-item">
+                                <span>Other Information</span>
+                                <p class="project-other"></p>
+                            </div>
+                        </aside>
+                    </div>
                 </article>
             </template>
             
@@ -217,40 +224,40 @@
             </section>
 
             <template id="other-project-card-template">
-                        <article class="featured-card">
-                            <a class="featured-link" href="">
-                                <img class="featured-image" src="" alt="">
+                <article class="featured-card">
+                    <a class="featured-link" href="">
+                        <img class="featured-image" src="" alt="">
 
-                                <div class="featured-card-content">
-                                    <h3 class="project-name"></h3>
-                                    
-                                    <div class="featured-info-row">
-                                        <!-- <div class="organizer-profile featured-organizer">
-                                            <img class="organizer-picture" src="" alt="">
+                        <div class="featured-card-content">
+                            <h3 class="project-name"></h3>
+                            
+                            <div class="featured-info-row">
+                                <!-- <div class="organizer-profile featured-organizer">
+                                    <img class="organizer-picture" src="" alt="">
 
-                                            <div class="organizer-text">
-                                                <span class="organizer-name"></span>
-                                                <span class="organizer-status"></span>
-                                            </div>
-                                        </div> -->
-
-                                        <div class="featured-details">
-                                            <p class="project-date"></p>
-                                            <p class="project-time"></p>
-                                        </div>
-
-                                        <div class="featured-details">
-                                            <p class="project-location"></p>
-                                            <p class="project-address"></p>
-                                        </div>
+                                    <div class="organizer-text">
+                                        <span class="organizer-name"></span>
+                                        <span class="organizer-status"></span>
                                     </div>
+                                </div> -->
 
-                                    <!-- <p class="project-description"></p> -->
-
+                                <div class="featured-details">
+                                    <p class="project-date"></p>
+                                    <p class="project-time"></p>
                                 </div>
-                            </a>
-                        </article>
-                    </template>
+
+                                <div class="featured-details">
+                                    <p class="project-location"></p>
+                                    <p class="project-address"></p>
+                                </div>
+                            </div>
+
+                            <!-- <p class="project-description"></p> -->
+
+                        </div>
+                    </a>
+                </article>
+            </template>
         </main>
 
         <footer>
@@ -285,8 +292,9 @@
                     <img src="images/fhu-logo-white-2025.png" alt="">  
                 </div>
             </div>
-            <p id="copyright">©2026 FHU Servants. All Rights Reserved. Website Designed by Grace Colvett.</p>
+            <p id="copyright">©2026 FHU Servants. All Rights Reserved. Website designed by Grace Colvett.</p>
         </footer>
+        
     </div>
 
     <script src="project.js"></script>

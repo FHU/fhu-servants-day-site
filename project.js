@@ -103,6 +103,9 @@ function renderProject(project, organizers) {
     const image = currentProject.querySelector(".project-image");
     updateImage(image, project);
 
+    // Make project name appear in page title    
+    updateText(document, "#title", `FHU Servants | ${project.name}`);
+
     // Project information
     updateText(currentProject, ".project-name", project.name);
     updateText(currentProject, ".project-category", project.category);
@@ -176,8 +179,6 @@ function shuffleProjects(projects) {
 
     return shuffled;
 }
-
-// Display three random projects
 
 // Display three random projects
 

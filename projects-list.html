@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servants</title>
+    <title>FHU Servants | Find a Project</title>
+
+    <!-- page icon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    
     <!-- link styles -->
     <link rel="stylesheet" href="styles.css">
 
@@ -44,7 +48,7 @@
         </symbol>
     </svg>
     
-    <div class="page">
+    <div class="find-project-page">
 
         <!-- HEADER -->
 
@@ -67,7 +71,7 @@
                     <li><a href="projects-list.html">Find a Project</a></li>
                     <li><a href="">Past Highlights</a></li>
                     <li><a href="">Servants Day</a></li>
-                    <li><a href="">Register a Project</a></li>
+                    <li><a href="register-project.html">Register a Project</a></li>
                     <li><a href="">My Projects</a></li>
                     <li>
                         <a class="user-profile">
@@ -107,15 +111,15 @@
                         <h1>Find a Project</h1>
                     </div>
 
-                    <div class="search-bar">
+                    <div class="search">
                         <!-- <input type="search" placeholder="Search…"> -->
-                        <div id="desktop-search-bar" class="search-input icon-control">
+                        <div id="desktop-search-bar" class="search-bar icon-control">
                             <input type="search" id="search-bar" placeholder="Search…">
                             <svg aria-hidden="true">
                                 <use href="#icon-search"/>
                             </svg>
                         </div>
-                        <input type="text" placeholder="City, State, or Zip Code">
+                        <input type="text" class="search-input" placeholder="City, State, or Zip Code…">
                         <select>
                             <option value="10">Within 10 miles</option>
                             <option value="20">Within 20 miles</option>
@@ -290,8 +294,9 @@
                     <img src="images/fhu-logo-white-2025.png" alt="">  
                 </div>
             </div>
-            <p id="copyright">©2026 FHU Servants. All Rights Reserved. Website Designed by Grace Colvett.</p>
+            <p id="copyright">©2026 FHU Servants. All Rights Reserved. Website designed by Grace Colvett.</p>
         </footer>
+        
     </div>
     
     <script src="grid.js"></script>
