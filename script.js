@@ -1,38 +1,37 @@
-// MOBILE MENU
-// const mobileIcon = document.getElementById("mobile-icon");
-// const mobileIconClose = document.getElementById("mobile-icon-close");
-// const mobileMenu = document.getElementById("mobile-menu");
-// const overlay = document.getElementById("overlay");
-
-// alert("Hi")
+const mobileIcon = document.getElementById("mobile-icon");
+const mobileIconClose = document.getElementById("mobile-icon-close");
+const mobileMenu = document.getElementById("mobile-menu");
 
 // open mobile menu
-// mobileIcon.addEventListener("click", (e) => {
-//     e.preventDefault();
-//     e.stopPropagation();
+mobileIcon.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-//     mobileMenu.classList.remove("hidden");
-//     overlay.classList.remove("hidden");
-//     overlay.classList.add("fixed");
-// });
+    mobileMenu.classList.toggle("open");
+    document.body.classList.add("menu-open");
+    mobileIcon.style.display = "none";
+    mobileIconClose.style.display = "block";
+});
 
 // close mobile menu
-// mobileIconClose.addEventListener("click", (e) => {
-//     e.preventDefault();
-//     e.stopPropagation();
+mobileIconClose.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-//     mobileMenu.classList.add("hidden");
-//     overlay.classList.add("hidden");
-//     overlay.classList.remove("fixed");
-// });
+    mobileMenu.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    mobileIcon.style.display = "block";
+    mobileIconClose.style.display = "none";
+});
 
 // clicking outside closes mobile menu
 // document.addEventListener("click", (e) => {
 //     if (!mobileMenu.contains(e.target) &&
 //         !mobileIcon.contains(e.target)
 //     ) {
-//         mobileMenu.classList.add("hidden");
-//         overlay.classList.add("hidden");
+//         mobileMenu.classList.remove("open");
+//         mobileIcon.style.display = "block";
+//         mobileIconClose.style.display = "none";
 //     }
 // });
 

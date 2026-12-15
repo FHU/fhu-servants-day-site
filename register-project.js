@@ -22,7 +22,7 @@ const projectAddressError = document.getElementById("project-address-error");
 const projectDateError = document.getElementById("project-date-error");
 const projectTimeError = document.getElementById("project-time-error");
 const projectGroupNameError = document.getElementById("project-group-name-error");
-const majorsError = document.getElementById("project-majors-error");
+const departmentsError = document.getElementById("project-departments-error");
 const projectDescriptionError = document.getElementById("project-description-error");
 
 // function to display error message if input is invalid
@@ -62,14 +62,14 @@ function showError(errorMessage, input) {
 // toast.addEventListener("pointerenter", () => clearTimeout(hideTimer));
 // toast.addEventListener("pointerleave", () => restartTimer());
 
-function checkMajors() {
-    const majorsChecked = document.querySelectorAll(
-        'input[name="majorsGroup"]:checked'
+function checkdepartments() {
+    const departmentsChecked = document.querySelectorAll(
+        'input[name="departmentsGroup"]:checked'
     ).length > 0;
 
-    majorsError.classList.toggle("hidden", majorsChecked);
+    departmentsError.classList.toggle("hidden", departmentsChecked);
 
-    return majorsChecked;
+    return departmentsChecked;
 }
 
 // step 2: connect to the event that you want to listen for
@@ -87,10 +87,10 @@ form.addEventListener("submit", (e) => {
     showError(projectGroupNameError, projectGroupName);
     showError(projectDescriptionError, projectDescription);
 
-    const majorsChecked = checkMajors();
+    const departmentsChecked = checkdepartments();
 
     // trigger browser validations (bubbles)
-    if (!form.reportValidity() || !majorsChecked) {
+    if (!form.reportValidity() || !departmentsChecked) {
         return;
     }
 
@@ -108,6 +108,32 @@ projectGroupName.addEventListener("input", () => showError(projectGroupNameError
 projectDescription.addEventListener("input", () => showError(projectDescriptionError, projectDescription));
 
 // Update the department error when a checkbox changes
-document.querySelectorAll('input[name="majorsGroup"]').forEach((checkbox) => {
-    checkbox.addEventListener("change", checkMajors);
+document.querySelectorAll('input[name="departmentsGroup"]').forEach((checkbox) => {
+    checkbox.addEventListener("change", checkdepartments);
+});
+
+
+// Department Select
+const anyCheckbox = document.getElementById("any");
+
+const departmentCheckboxes = document.querySelectorAll(
+    '.departments input[name="departmentsGroup"]'
+);
+
+// If Any is selected, uncheck all departments
+anyCheckbox.addEventListener("change", () => {
+    if (anyCheckbox.checked) {
+        departmentCheckboxes.forEach(checkbox => {
+            checkbox.checked = false;
+        });
+    }
+});
+
+// If a department is selected, uncheck Any
+departmentCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+            anyCheckbox.checked = false;
+        }
+    });
 });
