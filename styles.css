@@ -8,6 +8,7 @@
 :root {
     /* General */
     --content-width: 1230px;
+    --form-width: 1000px;
     --full-width: 95%;
 
     /* Colors */
@@ -18,6 +19,7 @@
     --text: #555;
     --headings: #999;
     --page: #f1f1f1;
+    --error: #d73c3c;
 
     /* Fonts */
     --font-headings: 'Montserrat', sans-serif;
@@ -175,7 +177,7 @@ svg {
 
 /* ------------------------------------------------------------------------------- */
 
-/* ----------------------------------- GENERAL ----------------------------------- */
+/* ----------------------------------- GLOBAL ------------------------------------ */
 
 /* ------------------------------------------------------------------------------- */
 
@@ -272,6 +274,8 @@ header nav {
 }
 
 header nav ul {
+    position: relative;
+    top: 5px;
     display: inline-flex;
     align-items: center;
     gap: 35px;
@@ -328,11 +332,11 @@ header nav .main-navigation a:hover {
 } */
 
 #profile-icon {
-    position: relative;
-    top: -5px;
+    /* position: relative;
+    top: -5px; */
     background-color: var(--secondary);
-    height: 45px;
-    width: 45px;
+    height: 40px;
+    width: 40px;
     border-radius: 25px;
     display: flex;
     align-items: center;
@@ -346,6 +350,8 @@ header nav .main-navigation a:hover {
     display: flex;
     fill: var(--primary);
     stroke: none;
+    height: 24px;
+    width: 24px;
 }
 
 #profile-icon:hover {
@@ -356,6 +362,168 @@ header nav .main-navigation a:hover {
     background-color: var(--accent);
 }
 
+
+/* --------------- SEARCH/FORMS --------------- */
+
+.search {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 0.8fr auto;
+    gap: 15px;
+}
+
+select option[value=""] {
+    display: none;
+}
+
+.search input,
+.search select,
+.search-bar,
+form input:not(#register-project-majors input),
+form select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 15px 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    background-color: white;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-bar input,
+.search-bar input:focus-visible {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 0;
+}
+
+.search-button {
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    accent-color: var(--primary);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+.fieldset-option {
+    display: flex;
+    gap: 10px;
+    padding-block: 0.1rem;
+}
+
+textarea {
+    appearance: none;
+    resize: none;
+    height: 12lh;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+form label, form legend {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+form label .asterisk {
+    color: var(--primary);
+}
+
+#submit-button {
+    margin-inline: auto;
+}
+
+.select-control {
+    position: relative;
+    display: inline-block;
+}
+
+select {
+    appearance: none;
+    width: 100%;
+    padding-right: 2.75rem;
+    cursor: pointer;
+}
+
+.select-control svg {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+input:not([type="text"]) {
+    cursor: pointer;
+}
+
+.search-bar:focus-within,
+.search-input:focus-within,
+form input:focus-within:not(#register-project-majors input),
+textarea:focus-within {
+    outline: 3px solid var(--primary);
+}
+
+.error {
+    color: var(--error);
+    /* position: relative; */
+    /* top: -5px; */
+    /* padding: 0.5rem 0 0 0; */
+    font-size: 12px;
+    font-style: italic;
+}
+
+input.invalid:not([type="radio"]),
+input.invalid:not([type="radio"]):hover,
+textarea.invalid,
+textarea.invalid:hover {
+    border: 2px solid var(--error);
+}
+
+input.invalid:not([type="radio"]):focus-visible,
+textarea.invalid:focus-visible {
+    outline: 1px solid var(--error);
+}
+
+.hidden {
+    display: none;
+}
 
 /* --------------- FOOTER --------------- */
 
@@ -816,6 +984,7 @@ footer ul li a {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    padding-bottom: 30px;
 }
 
 section.page-heading, section#project {
@@ -833,70 +1002,13 @@ section.page-heading, section#project {
     font-weight: 700;
 }
 
-/* --------------- SEARCH --------------- */
-
-.search {
-    display: grid;
-    grid-template-columns: 1.5fr 1.5fr 0.8fr auto;
-    gap: 15px;
-}
-
-select option[value=""] {
-    display: none;
-}
-
-.search input,
-.search select,
-.search-bar {
-    width: 100%;
-    min-width: 0;
-    height: 44px;
-    padding: 0 14px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    background-color: white;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.search-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.search-bar input, .search-bar input:focus-visible {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-family: var(--font-body);
-    font-size: 14px;
-    padding: 0;
-}
-
-.search-bar:focus-within, .search-input:focus-within {
-    outline: 3px solid var(--primary);
-    /* outline-offset: 3px; */
-}
-
-.search-button {
-    height: 44px;
-    padding: 0 24px;
-    border-radius: 5px;
-}
-
 /* --------------- FILTERS --------------- */
 
 .filter-options {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    padding-bottom: 25px;
+    padding-bottom: 30px;
     border-bottom: 1px solid #ddd;
 }
 
@@ -923,7 +1035,7 @@ select option[value=""] {
 }
 
 section#card-grid {
-    padding: 25px 0 0 0;
+    padding: 0;
 }
 
 .card {
@@ -1440,15 +1552,10 @@ section#card-grid {
 
 /* ------------------------------------------------------------------------------- */
 
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 100px;
-}
 
-form div {
-    display: flex;
-    flex-direction: column;
+.register-project-page section {
+    width: var(--form-width);
+    margin-inline: auto;
 }
 
 

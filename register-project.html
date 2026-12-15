@@ -37,6 +37,9 @@
         <symbol id="icon-chevron-right" viewBox="0 0 24 24">
             <path d="m9 18 6-6-6-6" />
         </symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
+        </symbol>
         <symbol id="icon-star" viewBox="0 0 24 24">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </symbol>
@@ -93,39 +96,173 @@
             <section id="register-project">
 
                 <div class="page-heading">
-                    <h1>Register a Project</h1>
+                    <div class="heading-top">
+                        <h1>Register a Project</h1>
+                    </div>
                 </div>
 
-                <div class="form">
-                    <form action="">
-                        <div class="register-project-name">
-                            <label for="fullname">Project Name</label>
-                            <input type="text" id="fullname" name="fullname" placeholder="Your name" required>
+                <div id="register-project-form" class="form">
+                    <form id="form" action="" novalidate>
+                        <div id="register-project-name" class="form-field">
+                            <label for="project-name">What should we display as the project’s name? <span class="asterisk">*</span></label>
+                            <input type="text" id="project-name" name="project-name" placeholder="Enter project name…" required>
+                            <p for="project-name" id="project-name-error" class="error hidden">Please enter a name for your project</p>
                         </div>
 
-                        <div class="register-project-category">
-                            <label for="email">Category</label>
-                            <select>
-                                <option value="10">Within 10 miles</option>
-                                <option value="20">Within 20 miles</option>
-                                <option value="25">Within 30 miles</option>
-                                <option value="50">Within 50 miles</option>
-                            </select>
+                        <div id="register-project-category" class="form-field">
+                            <label for="project-category">What type of project is this?</label>
+                            
+                            <div class="select-control">
+                                <select id="project-category" name="project-category" required>
+                                    <option value="">Select a category…</option>
+                                    <option value="cleaning">Cleaning</option>
+                                    <option value="education">Education</option>
+                                    <option value="environment">Environment</option>
+                                </select>
+
+                                <svg aria-hidden="true">
+                                    <use href="#icon-chevron-down"/>
+                                </svg>
+                            </div>
+                            <p for="project-category" id="project-category-error" class="error hidden">Please enter a name for your project</p>
                         </div>
 
-                        <div class="register-project-image">
-                            <label for="phone">Image</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+                        <div id="register-project-image" class="form-field">
+                            <label for="image">Provide an image to represent your project.</label>
+                            <input type="file" id="image" name="image" class="input" accept="image/*">
                         </div>
-                        
-                        <div class="register-project-location">
-                            <label for="password">Create Password</label>
-                            <input type="password" id="password" name="password" placeholder="Create your password" required
-                            autocomplete="new-password">
-                            <p class="password_strength">Must have at least 8 characters, including 1 uppercase letter and 1
-                                number</p>
+
+                        <div id="register-project-location" class="form-field">
+                            <label for="project-location">Where will the project take place? <span class="asterisk">*</span></label>
+                            <input type="text" id="project-location" name="project-location" class="input" placeholder="Enter location name…" required>
+                            <p for="project-location" id="project-location-error" class="error hidden">Please enter a name for your project</p>
                         </div>
-                        <button class="button primary">Register Project</button>
+
+                        <div id="register-project-address" class="form-field">
+                            <label for="project-address">What is the address of the location? <span class="asterisk">*</span></label>
+                            <input type="text" id="project-address" name="project-address" class="input" placeholder="Enter location address…" required>
+                            <p for="project-address" id="project-address-error" class="error hidden">Please enter a name for your project</p>
+                        </div>
+
+                        <div id="register-project-date" class="form-field">
+                            <label for="project-date">What day will the project take place? <span class="asterisk">*</span></label>
+                            <input type="date" id="project-date" name="project-date" class="input" placeholder="MM/DD/YYYY" required>
+                            <p for="project-date" id="project-date-error" class="error hidden">Please enter a name for your project</p>
+                        </div>
+
+                        <div id="register-project-time" class="form-field">
+                            <label for="project-time">What time should volunteers arrive? <span class="asterisk">*</span></label>
+                            <input type="time" id="project-time" name="project-time" class="input" placeholder="e.g. 4:00 PM" required>
+                            <p for="project-time" id="project-time-error" class="error hidden">Please enter a time for your project</p>
+                        </div>
+
+                        <div id="register-project-participants" class="form-field">
+                            <label for="project-participants">How many people will ? <span class="asterisk">*</span></label>
+                            <input type="number" id="project-participants" name="project-participants" class="input" value="1" min="1" max="20" step="1" required>
+                        </div>
+
+                        <!-- <div id="register-project-group" class="form-field">
+                            <label for="group">What group of people is this project for?</label>
+                            
+                            <div class="select-control">
+                                <select id="group" name="group" required>
+                                    <option value="">Select a group…</option>
+                                    <option value="professional-club">Professional Club (i.e. The Art Guild)</option>
+                                    <option value="social-club">Social Club (i.e. Chi Beta Chi)</option>
+                                    <option value="academic-class">Academic Class (i.e. Dr. Blackwelder’s Bible class)</option>
+                                    <option value="sports-team">Sports Team (i.e. FHU Lady Lions Basketball)</option>
+                                    <option value="friend-group">Group of Friends</option>
+                                    <option value="other">Other</option>
+                                </select>
+
+                                <svg aria-hidden="true">
+                                    <use href="#icon-chevron-down"/>
+                                </svg>
+                            </div>
+                        </div> -->
+
+                        <div id="register-project-group-name" class="form-field">
+                            <label for="project-group-name">What is the name of your group? (i.e. FHU Lady Lions Basketball, Chi Beta Chi, Social Work majors, Dr. Blackwelder’s Bible class, The Art Guild, Best Friends Ever club) <span class="asterisk">*</span></label>
+                            <input type="text" id="project-group-name" name="project-group-name" placeholder="Enter group name…" required>
+                            <p for="project-group-name" id="project-group-name-error" class="error hidden">Please enter a time for your project</p>
+                        </div>
+
+                        <fieldset id="register-project-majors" class="form-field">
+                            <legend>Which departments would be best suited to help with this project?</legend>
+                            
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="any" name="majorsGroup" value="any"/>
+                                <label for="any">Any</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="arts-humanities" name="majorsGroup" value="arts-humanities"/>
+                                <label for="arts-humanities">Arts & Humanities</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="behavioral-studies" name="majorsGroup" value="behavioral-studies"/>
+                                <label for="behavioral-studies">Behavioral Sciences</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="bible" name="majorsGroup" value="bible"/>
+                                <label for="bible">Biblical Studies</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="bio-chem-health" name="majorsGroup" value="bio-chem-health"/>
+                                <label for="bio-chem-health">Biological, Chemical, & Health Sciences</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="business" name="majorsGroup" value="business"/>
+                                <label for="business">Business</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="creative-comm-arts" name="majorsGroup" value="creative-comm-arts"/>
+                                <label for="creative-comm-arts">Creative & Communications Arts</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="education" name="majorsGroup" value="education"/>
+                                <label for="education">Education</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="hist-philo-politics" name="majorsGroup" value="hist-philo-politics"/>
+                                <label for="hist-philo-politics">History, Philosophy, & Political Studies</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="math-eng-cs" name="majorsGroup" value="math-eng-cs"/>
+                                <label for="math-eng-cs">Mathematics, Engineering, & Computer Science</label>
+                            </div>
+
+                            <div class="fieldset-option">
+                                <input type="checkbox" id="nursing" name="majorsGroup" value="nursing"/>
+                                <label for="nursing">Nursing</label>
+                            </div>
+                            <p id="project-majors-error" class="error hidden">Please select at least one department.</p>
+                        </fieldset>
+
+                        <div id="register-project-skills" class="form-field">
+                            <label for="project-skills">Is there a particular set of skills that volunteers should have?</label>
+                            <input type="text" id="project-skills" name="project-skills" placeholder="List needed skills…">
+                        </div>
+
+                        <div id="register-project-description" class="form-field">
+                            <label for="project-description">Describe your project in more detail here! <span class="asterisk">*</span></label>
+                            <textarea id="project-description" name="project-description" placeholder="Describe your project…" required></textarea>
+                            <p for="project-description" id="project-description-error" class="error hidden">Please enter a time for your project</p>
+                        </div>
+
+                        <div id="register-project-other" class="form-field">
+                            <label for="project-other">Is there anything else volunteers should know (i.e. does your project have a website, etc.)?</label>
+                            <input type="text" id="project-other" name="project-other" placeholder="Anything else…">
+                        </div>
+                        <button type="submit" id="submit-button" class="button primary button-lg">Register Project</button>
                     </form>
                 </div>
             </section>
@@ -189,7 +326,7 @@
 
     </div>
     
-    <script src="home.js"></script>
+    <script src="register-project.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
