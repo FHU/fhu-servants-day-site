@@ -121,3 +121,64 @@ async function loadProjects() {
 document.addEventListener("DOMContentLoaded", () => {
     loadProjects();
 });
+
+
+
+
+
+const filterSelects = document.querySelectorAll(".filter-options .select-control");
+
+const textMeasure = document.createElement("span");
+
+textMeasure.style.position = "absolute";
+textMeasure.style.visibility = "hidden";
+textMeasure.style.whiteSpace = "nowrap";
+
+document.body.appendChild(textMeasure);
+
+filterSelects.forEach(wrapper => {
+    const select = wrapper.querySelector("select");
+
+    function resizeSelect() {
+        if (select.selectedIndex < 0) return;
+
+        const selectedText = select.options[select.selectedIndex].text;
+        const styles = window.getComputedStyle(select);
+
+        textMeasure.style.font = styles.font;
+        textMeasure.style.letterSpacing = styles.letterSpacing;
+        textMeasure.textContent = selectedText;
+
+        const textWidth = textMeasure.getBoundingClientRect().width;
+
+        const padding =
+            parseFloat(styles.paddingLeft) +
+            parseFloat(styles.paddingRight);
+
+        const borders =
+            parseFloat(styles.borderLeftWidth) +
+            parseFloat(styles.borderRightWidth);
+
+        const newWidth = textWidth + padding + borders;
+
+        select.style.width = `${newWidth}px`;
+        wrapper.style.width = `${newWidth}px`;
+    }
+
+    resizeSelect();
+
+    select.addEventListener("change", resizeSelect);
+
+    // Recalculate if JavaScript adds more options
+    const observer = new MutationObserver(resizeSelect);
+    observer.observe(select, { childList: true });
+});
+
+// Recalculate after the Google Fonts finish loading
+document.fonts.ready.then(() => {
+    filterSelects.forEach(wrapper => {
+        wrapper.querySelector("select").dispatchEvent(
+            new Event("change")
+        );
+    });
+});

@@ -88,15 +88,16 @@ ul {
     margin-inline: auto;
 }
 
-button, .button {
+button,
+.button,
+.filter-options select,
+.filter-options .button.toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: none;
     padding: 0 15px;
     font-family: var(--font-headings);
     line-height: 1.6rem;
-    text-align: center;
     border-radius: 5px;
     height: 38px;
     font-weight: 600;
@@ -110,7 +111,8 @@ button, .button {
         box-shadow 0.2s ease;
 }
 
-button:hover, .button:hover:not(.button.participant-tracker) {
+button:hover:not(.filter-options button, .filter-options button, ),
+.button:hover:not(.button.participant-tracker, .card-heading-actions button) {
     transform: translateY(-2px);
     box-shadow: 0 5px 14px #00000018;
 }
@@ -125,6 +127,7 @@ button:hover, .button:hover:not(.button.participant-tracker) {
 .button.primary {
     background-color: var(--primary);
     color: white;
+    border: none;
 }
 
 .button.secondary {
@@ -132,13 +135,15 @@ button:hover, .button:hover:not(.button.participant-tracker) {
     color: white;
 }
 
-.button.neutral {
+.button.neutral,
+.filter-options select {
     background-color: white;
     color: #555;
     border: 1px solid #ccc;
 }
 
-.button.secondary.active, .button.neutral.active {
+.button.secondary.toggle.active,
+.button.neutral.toggle.active {
     background-color: var(--primary);
     color: white;
 }
@@ -438,6 +443,7 @@ form label .asterisk {
 .select-control {
     position: relative;
     display: inline-block;
+    flex: 0 0 auto;
 }
 
 select {
@@ -447,19 +453,27 @@ select {
     cursor: pointer;
 }
 
+.select-control select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0 38px 0 15px;
+}
+
 .select-control svg {
     position: absolute;
     top: 50%;
-    right: 0.75rem;
+    right: 12px;
     transform: translateY(-50%);
+    display: block;
     width: 18px;
     height: 18px;
-    fill: none;
+    inline-size: 18px;
+    pointer-events: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    pointer-events: none;
 }
 
 input:not([type="text"]) {
@@ -608,13 +622,13 @@ footer ul li a {
 /* ------------------------------------------------------------------------------- */
 
 
-.home-page header {
+/* .home-page header {
     height: 150px;
 }
 
 .home-page .logo img {
     height: 120px;
-}
+} */
 
 .home-page main {
     /* padding-top: 220px; */
@@ -643,7 +657,7 @@ footer ul li a {
 
 .home-page .home-hero {
     position: relative;
-    height: calc(100vh - 150px);
+    height: calc(100vh - 140px);
     padding: 0;
     overflow: hidden;
     isolation: isolate;
@@ -985,14 +999,28 @@ section.page-heading, section#project {
 
 .filter-options {
     display: flex;
-    /* flex-wrap: wrap; */
-    width: max-content;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 15px;
+    width: 100%;
     padding-bottom: 30px;
     border-bottom: 1px solid #ddd;
 }
 
+.filter-options select,
+.filter-options input,
+.filter-options button {
+    width: auto;
+}
+
 .filter-options select {
+    appearance: none;
+    min-width: 0;
+    flex: 0 0 auto;
+}
+
+/* .filter-options select,
+.filter-options .button.toggle {
     min-width: 0;
     height: 38px;
     padding: 0 14px;
@@ -1003,7 +1031,7 @@ section.page-heading, section#project {
     background-color: white;
     font-weight: 600;
     color: var(--text);
-}
+} */
 
 /* --------------- CARD GRID --------------- */
 
@@ -1568,7 +1596,6 @@ section#card-grid {
 /* ------------------------------------------------------------------------------- */
 
 
-
 @media (max-width: 1440px) {
 }
 
@@ -1586,12 +1613,19 @@ section#card-grid {
 }
 
 @media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .button-lg {
+        width: 70%;
+    }
+
     /* shrink header */
     header,
     .home-page header {
         padding-bottom: 0;
         height: 90px;
-        /* width: var(--content-width); */
     }
     
     header nav {
@@ -1623,8 +1657,7 @@ section#card-grid {
 
     /* make hero vertical */
     .home-page .home-hero {
-        height: auto;
-        min-height: calc(100vh - 90px);
+        height: calc(100vh - 90px);
         padding: 30px 0;
     }
 
@@ -1642,6 +1675,14 @@ section#card-grid {
         margin-inline: auto;
     }
 
+    .home-page .home-hero-content h2 {
+        font-size: 40px;
+    }
+
+    .home-page .home-hero-content h2 span {
+        font-size: 30px;
+    }
+
     .home-page .home-hero-image {
         position: static;
         width: 100%;
@@ -1650,6 +1691,17 @@ section#card-grid {
 }
 
 @media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .home-page .home-hero-content h2 {
+        font-size: 35px;
+    }
+
+    .home-page .home-hero-content h2 span {
+        font-size: 25px;
+    }
 }
 
 @media (max-width: 320px) {

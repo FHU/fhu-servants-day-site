@@ -21,6 +21,11 @@
     <!-- SVGs -->
     
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="icon-mobile" viewBox="0 0 32 32">
+            <line x1="6" y1="10" x2="26" y2="10" />
+            <line x1="6" y1="16" x2="26" y2="16" />
+            <line x1="6" y1="22" x2="26" y2="22" />
+        </symbol>
         <symbol id="icon-menu" viewBox="0 0 24 24">
             <line x1="4" x2="20" y1="12" y2="12" />
             <line x1="4" x2="20" y1="6" y2="6" />
@@ -36,6 +41,9 @@
         </symbol>
         <symbol id="icon-chevron-right" viewBox="0 0 24 24">
             <path d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"/>
         </symbol>
         <symbol id="icon-star" viewBox="0 0 24 24">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -140,38 +148,95 @@
                             </svg>
                         </div>
                         <input type="text" class="search-input" placeholder="City, State, or Zip Code…">
-                        <select>
-                            <option value="10">Within 10 miles</option>
-                            <option value="20">Within 20 miles</option>
-                            <option value="25">Within 30 miles</option>
-                            <option value="50">Within 50 miles</option>
-                        </select>
+                        <div class="select-control">
+                            <select>
+                                <option value="10">Within 10 miles</option>
+                                <option value="20">Within 20 miles</option>
+                                <option value="25">Within 30 miles</option>
+                                <option value="50">Within 50 miles</option>
+                            </select>
+                            
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div>
                         <button class="button primary search-button">Search</button>
                     </div>
 
                     <div class="filter-options">
-                        <select>
-                            <option value="">Category</option>
-                        </select>
-                        <button class="button neutral">Date</button>
-                        <select>
-                            <option value="">Organizer</option>
-                        </select>
-                        <select>
-                            <option value="">Majors</option>
-                            <option value="any">Any</option>
-                            <option value="10">Art</option>
-                        </select>
-                        <select>
-                            <option value="">Skills</option>
-                            <option value="any">Any</option>
-                            <option value="10">Painting</option>
-                        </select>
-                        <select>
-                            <option value="">Groups</option>
-                            <option value="any">Any</option>
-                        </select>
-                        <button class="button neutral">Low Participants</button>
+                        <div class="select-control">
+                            <select id="category-filter">
+                                <option value="anycat">Any Category</option>
+                                <option value="category">Category</option>
+                            </select>                            
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div>
+
+                        <input type="date" id="date-filter" class="button neutral">
+
+                        <div class="select-control">
+                            <select id="organizer-filter">
+                                <option value="anyorg">Any Organizer</option>
+                                <option value="bbaker">Benny Baker</option>
+                                <option value="mblackwelder">Mark Blackwelder</option>
+                                <option value="lhibbett">Lee Hibbett</option>
+                                <option value="msokoloski">Matt Sokoloski</option>
+                            </select>
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div>
+
+                        <div class="select-control">
+                            <select id="majors-filter">
+                                <option value="anydept">Any Department</option>
+                                <option value="arts&hum">Arts & Humanities</option>
+                                <option value="bible">Biblical Studies</option>
+                                <option value="bus">Business</option>
+                                <option value="edu">Education</option>
+                                <option value="math-eng-cs">Mathematics, Engineering, & Computer Science</option>
+                                <option value="behavioral">Behavioral Sciences</option>
+                                <option value="bio-chem-health">Biological, Chemical, & Health Sciences</option>
+                                <option value="creative-comm-arts">Creative & Communications Arts</option>
+                                <option value="his-philo-polit">History, Philosophy, & Political Studies</option>
+                                <option value="nursing">Nursing</option>
+                            </select>
+                            
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div>
+
+                        <!-- <div class="select-control">
+                            <select id="skills-filter">
+                                <option value="">Any Skills</option>
+                                <option value="any">Any</option>
+                                <option value="painting">Painting</option>
+                            </select>
+
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div> -->
+
+                        <div class="select-control">
+                            <select id="groups-filter">
+                                <option value="anygroup">Any Group</option>
+                                <option value="omegachi">Omega Chi</option>
+                            </select>
+                            
+                            <svg aria-hidden="true">
+                                <use href="#icon-chevron-down"/>
+                            </svg>
+                        </div>
+
+                        <button class="button neutral toggle" id="low-participants-filter">
+                            Low Participants
+                        </button>
                     </div>
 
                     <!-- <div class="results-count">
