@@ -9,12 +9,12 @@
     /* General */
     --content-width: 1230px;
     --form-width: 1000px;
-    --full-width: 95%;
+    --full-width: 90%;
 
     /* Colors */
     --primary: #702e3e;
     --secondary: #c6b682;
-    --primary-light: hsl(348, 30%, 90%);
+    --primary-light: #eddee1;
     --accent: #ffffff;
     --text: #555;
     --headings: #999;
@@ -552,7 +552,7 @@ footer ul li a {
 
 .footer-left {
     line-height: 1;
-    width: 400px;
+    /* width: 400px; */
     font-size: 2rem;
 }
 
@@ -850,7 +850,7 @@ footer ul li a {
     white-space: nowrap;
 }
 
-.horizontal-grid {
+.featured-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
@@ -1617,6 +1617,10 @@ section#card-grid {
         font-size: 16px;
     }
 
+    .wrapper {
+        width: var(--full-width);
+    }
+
     .button-lg {
         width: 70%;
     }
@@ -1687,6 +1691,31 @@ section#card-grid {
         position: static;
         width: 100%;
         height: auto;
+    }
+
+    .home-page .involvement-steps {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .featured-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    footer > .wrapper {
+        flex-direction: column;
+    }
+
+    .section-heading {
+        flex-direction: column;
+    }
+    
+    .search {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .card-wrapper,
+    #card-grid .project-info-row {
+        grid-template-columns: unset;
     }
 }
 
